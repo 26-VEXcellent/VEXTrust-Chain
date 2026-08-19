@@ -1,0 +1,9 @@
+node_modules/
+chain/node_modules/
+
+chain/artifacts/
+chain/cache/
+
+.DS_Store
+*.log
+

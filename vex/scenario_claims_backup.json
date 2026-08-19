@@ -1,0 +1,115 @@
+{
+  "product": {
+    "name": "sample-app",
+    "version": "1.0.0",
+    "componentPurl": "pkg:npm/lodash@4.17.20"
+  },
+  "evidenceQualityWeights": {
+    "weak": 0.5,
+    "normal": 0.8,
+    "strong": 1.0
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Reliable Claim",
+      "description": "High-reputation issuer submits an affected claim with strong evidence.",
+      "vulnerabilityId": "GHSA-xvch-5gv4-984h",
+      "claims": [
+        {
+          "issuer": "VendorA",
+          "status": "affected",
+          "justification": "vulnerable_code_reachable",
+          "evidenceQuality": "strong",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S1_vendorA_reachability.txt"
+        }
+      ],
+      "expected": {
+        "trustScore": 68,
+        "conflictDetected": false,
+        "tamperDetected": false,
+        "consensusStatus": "affected",
+        "recommendation": "Trusted / Prioritize Patch"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Conflicting Claims",
+      "description": "Six issuers submit conflicting claims for the same vulnerability.",
+      "vulnerabilityId": "GHSA-35jh-r3h4-6jhm",
+      "claims": [
+        {
+          "issuer": "VendorA",
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "evidenceQuality": "normal",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_vendorA_normal.txt"
+        },
+        {
+          "issuer": "VendorB",
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "evidenceQuality": "weak",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_vendorB_weak.txt"
+        },
+        {
+          "issuer": "ResearcherA",
+          "status": "affected",
+          "justification": "reachable_vulnerable_code_path",
+          "evidenceQuality": "strong",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_researcherA_strong.txt"
+        },
+        {
+          "issuer": "ResearcherB",
+          "status": "affected",
+          "justification": "reachable_vulnerable_code_path",
+          "evidenceQuality": "weak",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_researcherB_weak.txt"
+        },
+        {
+          "issuer": "CERT",
+          "status": "affected",
+          "justification": "external_advisory_indicates_affected",
+          "evidenceQuality": "normal",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_cert_normal.txt"
+        },
+        {
+          "issuer": "Auditor",
+          "status": "affected",
+          "justification": "static_analysis_confirms_reachable",
+          "evidenceQuality": "strong",
+          "sbomBinding": 1.0,
+          "evidenceFile": "S2_auditor_strong.txt"
+        }
+      ],
+      "expected": {
+        "notAffectedScore": 72.4,
+        "affectedScore": 271.75,
+        "consensusStatus": "affected",
+        "confidence": 78.97,
+        "conflictDetected": true,
+        "recommendation": "Do Not Suppress / Prioritize Review"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "Tampered Evidence",
+      "description": "Evidence file is modified after its hash has been registered on-chain.",
+      "sourceScenario": "S1",
+      "targetEvidenceFile": "S1_vendorA_reachability.txt",
+      "tamperAction": "append_tampered_line",
+      "expected": {
+        "tamperDetected": true,
+        "trustScore": 0,
+        "consensusStatus": "invalid",
+        "recommendation": "Reject Evidence / Manual Review"
+      }
+    }
+  ]
+}

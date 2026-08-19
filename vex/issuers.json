@@ -1,0 +1,32 @@
+{
+  "VendorA": {
+    "role": "Vendor",
+    "reputation": 85,
+    "roleWeight": 0.8
+  },
+  "VendorB": {
+    "role": "Vendor",
+    "reputation": 45,
+    "roleWeight": 0.8
+  },
+  "ResearcherA": {
+    "role": "Researcher",
+    "reputation": 90,
+    "roleWeight": 0.9
+  },
+  "ResearcherB": {
+    "role": "Researcher",
+    "reputation": 55,
+    "roleWeight": 0.9
+  },
+  "CERT": {
+    "role": "CERT",
+    "reputation": 95,
+    "roleWeight": 1.0
+  },
+  "Auditor": {
+    "role": "Auditor",
+    "reputation": 90,
+    "roleWeight": 1.0
+  }
+}

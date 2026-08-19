@@ -1,0 +1,9 @@
+Scenario: S1
+Issuer: VendorA
+Vulnerability: GHSA-xvch-5gv4-984h
+Status: affected
+Justification: vulnerable_code_reachable
+EvidenceQuality: strong
+SBOMBinding: 1
+Evidence: Synthetic evidence for VEXTrust Chain experiment.
+Tampered line: evidence was modified after on-chain registration.

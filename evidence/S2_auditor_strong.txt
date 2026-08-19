@@ -1,0 +1,8 @@
+Scenario: S2
+Issuer: Auditor
+Vulnerability: GHSA-35jh-r3h4-6jhm
+Status: affected
+Justification: static_analysis_confirms_reachable
+EvidenceQuality: strong
+SBOMBinding: 1
+Evidence: Synthetic evidence for VEXTrust Chain experiment.

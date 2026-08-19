@@ -1,0 +1,8 @@
+Scenario: S2
+Issuer: ResearcherB
+Vulnerability: GHSA-35jh-r3h4-6jhm
+Status: affected
+Justification: reachable_vulnerable_code_path
+EvidenceQuality: weak
+SBOMBinding: 1
+Evidence: Synthetic evidence for VEXTrust Chain experiment.

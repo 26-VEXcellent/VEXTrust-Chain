@@ -1,0 +1,8 @@
+Scenario: S2
+Issuer: CERT
+Vulnerability: GHSA-35jh-r3h4-6jhm
+Status: affected
+Justification: external_advisory_indicates_affected
+EvidenceQuality: normal
+SBOMBinding: 1
+Evidence: Synthetic evidence for VEXTrust Chain experiment.

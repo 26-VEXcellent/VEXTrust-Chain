@@ -1,0 +1,8 @@
+Scenario: S2
+Issuer: VendorB
+Vulnerability: GHSA-35jh-r3h4-6jhm
+Status: not_affected
+Justification: vulnerable_code_not_in_execute_path
+EvidenceQuality: weak
+SBOMBinding: 1
+Evidence: Synthetic evidence for VEXTrust Chain experiment.
